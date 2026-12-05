@@ -18,8 +18,8 @@ public class GatewayApplication {
 	@Bean
 	public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
 		return builder.routes()
-				.route("Candidat", r -> r.path("/candidat/**")
-						.uri("lb://candidat"))
+				.route("Candidat", r -> r.path("/candidat/**", "/mic1/**")
+						.uri("http://localhost:8081"))
 				.route("Job", r -> r.path("/api/jobs/**")
 						.uri("http://localhost:8082"))
 				.build();
